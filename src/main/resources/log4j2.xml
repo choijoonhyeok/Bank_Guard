@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+
+    <!-- 로그 파일 저장 경로 -->
+    <Properties>
+        <Property name="LOG_PATH">logs</Property>
+        <Property name="PATTERN">
+            %d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n
+        </Property>
+    </Properties>
+
+    <Appenders>
+
+        <!-- 콘솔 로그 -->
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${PATTERN}"/>
+        </Console>
+
+        <!-- 기본 애플리케이션 로그 -->
+        <RollingFile name="AppFile"
+                     fileName="${LOG_PATH}/app.log"
+                     filePattern="${LOG_PATH}/app-%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="${PATTERN}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+            </Policies>
+        </RollingFile>
+
+        <!-- 접근 로그 -->
+        <RollingFile name="AccessFile"
+                     fileName="${LOG_PATH}/access.log"
+                     filePattern="${LOG_PATH}/access-%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="${PATTERN}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+            </Policies>
+        </RollingFile>
+
+        <!-- 감사 로그 -->
+        <RollingFile name="AuditFile"
+                     fileName="${LOG_PATH}/audit.log"
+                     filePattern="${LOG_PATH}/audit-%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="${PATTERN}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+            </Policies>
+        </RollingFile>
+
+        <!-- 이상행위 로그 -->
+        <RollingFile name="AnomalyFile"
+                     fileName="${LOG_PATH}/anomaly.log"
+                     filePattern="${LOG_PATH}/anomaly-%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="${PATTERN}"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+            </Policies>
+        </RollingFile>
+
+    </Appenders>
+
+    <Loggers>
+
+        <!-- 접근 로그 전용 -->
+        <Logger name="ACCESS_LOG" level="INFO" additivity="false">
+            <AppenderRef ref="AccessFile"/>
+        </Logger>
+
+        <!-- 감사 로그 전용 -->
+        <Logger name="AUDIT_LOG" level="INFO" additivity="false">
+            <AppenderRef ref="AuditFile"/>
+        </Logger>
+
+        <!-- 이상행위 로그 전용 -->
+        <Logger name="ANOMALY_LOG" level="WARN" additivity="false">
+            <AppenderRef ref="AnomalyFile"/>
+        </Logger>
+
+        <!-- 기본 애플리케이션 -->
+        <Root level="INFO">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="AppFile"/>
+        </Root>
+
+    </Loggers>
+
+</Configuration>
